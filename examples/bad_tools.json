@@ -1,0 +1,70 @@
+[
+  {
+    "name": "readTheFile",
+    "description": "This tool is a powerful and comprehensive utility that allows you to basically read any file from the filesystem. You can use this tool to access various types of files including source code, configuration files, and more. Please note that the file must exist on the disk and it must be accessible. Important: binary files may not work correctly with this tool. Note: you need appropriate permissions to use this tool. In order to read a file simply provide the file path and optionally an encoding. Essentially this tool is used for reading files from the filesystem in different kinds of encodings and formats.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string"
+        },
+        "enc": {
+          "type": "string",
+          "enum": ["utf-8", "ascii", "latin-1", "utf-16", "utf-32", "cp1252", "iso-8859-1", "iso-8859-2", "iso-8859-15", "windows-1250", "windows-1251", "windows-1252", "shift-jis", "euc-jp", "euc-kr", "gb2312", "gbk", "big5", "koi8-r", "koi8-u", "mac-roman"]
+        }
+      }
+    }
+  },
+  {
+    "name": "x",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cmd": {
+          "type": "string",
+          "description": "shell command to execute"
+        },
+        "workDir": {
+          "description": "string type parameter that holds the working directory"
+        },
+        "outputFmt": {
+          "type": "string",
+          "enum": ["text"]
+        }
+      },
+      "required": ["cmd"]
+    }
+  },
+  {
+    "name": "super_advanced_multi_purpose_data_processing_and_transformation_tool",
+    "description": "Processes data",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object"
+        },
+        "options": {
+          "type": "object",
+          "properties": {
+            "nested": {
+              "type": "object",
+              "properties": {
+                "deep": {
+                  "type": "object",
+                  "properties": {
+                    "value": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "items": {
+          "type": "array"
+        },
+        "meta": {}
+      }
+    }
+  }
+]

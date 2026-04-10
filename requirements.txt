@@ -1,0 +1,1 @@
+# mcp-lint has zero runtime dependencies.

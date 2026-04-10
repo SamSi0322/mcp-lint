@@ -1,0 +1,64 @@
+[
+  {
+    "name": "read_file",
+    "description": "Read the contents of a text file and return them as a string. Returns an error if the file does not exist or is binary.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute or relative file path to read"
+        }
+      },
+      "required": ["path"]
+    }
+  },
+  {
+    "name": "search_code",
+    "description": "Search for a regex pattern across files in a directory. Returns matching file paths and line numbers.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Regular expression pattern to search for"
+        },
+        "directory": {
+          "type": "string",
+          "description": "Directory path to search in"
+        },
+        "file_glob": {
+          "type": "string",
+          "description": "File pattern filter, e.g. '*.py'. Defaults to all files if omitted."
+        }
+      },
+      "required": ["pattern", "directory"]
+    }
+  },
+  {
+    "name": "create_issue",
+    "description": "Create a new issue in the specified GitHub repository. Returns the issue URL and number.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string",
+          "description": "Repository owner (user or org)"
+        },
+        "repo": {
+          "type": "string",
+          "description": "Repository name"
+        },
+        "title": {
+          "type": "string",
+          "description": "Issue title"
+        },
+        "body": {
+          "type": "string",
+          "description": "Issue body in markdown. Optional, defaults to empty."
+        }
+      },
+      "required": ["owner", "repo", "title"]
+    }
+  }
+]
